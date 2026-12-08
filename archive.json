@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-22T05:50:56.373327+00:00",
+  "timestamp": "2026-12-08T10:22:30.208432+00:00",
   "repo": "ietf-wg-happy/draft-happy-eyeballs-v3",
   "labels": [
     {
@@ -2272,6 +2272,22 @@
       "createdAt": "2026-11-20T02:15:13Z",
       "updatedAt": "2026-11-20T22:17:26Z",
       "closedAt": "2026-11-20T22:17:26Z",
+      "comments": []
+    },
+    {
+      "number": 153,
+      "id": "I_kwDOKH7CuM8AAAABl9hRWg",
+      "title": "WGLC: Provide a summary of changes from HEv2",
+      "url": "https://github.com/ietf-wg-happy/draft-happy-eyeballs-v3/issues/153",
+      "state": "OPEN",
+      "author": "tfpauly",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "See https://mailarchive.ietf.org/arch/msg/happy/CXgThov4TydcM10l9tKgfBhwR-A/\n\nWe should add a section that explains what changed from HEv2.",
+      "createdAt": "2026-12-07T09:21:38Z",
+      "updatedAt": "2026-12-07T09:21:38Z",
+      "closedAt": null,
       "comments": []
     }
   ],
