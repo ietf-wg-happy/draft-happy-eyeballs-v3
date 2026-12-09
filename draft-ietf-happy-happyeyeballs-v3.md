@@ -89,7 +89,7 @@ how to initiate DNS queries when starting a connection, how to
 sort the list of destination addresses received from DNS answers,
 and how to race the connection attempts.
 
-The major difference between the algorithm defined in this document
+A major difference between the algorithm defined in this document
 and {{HEV2}} is the addition of support for SVCB / HTTPS resource
 records {{!SVCB=RFC9460}}. SVCB records provide alternative
 endpoints and information about application protocol support, Encrypted
@@ -101,7 +101,11 @@ instead of waiting for subsequent attempts to use information from
 other discovery mechanisms such as HTTP Alternative Services
 {{?AltSvc=RFC7838}}. These records can be queried along with A and
 AAAA records, and the updated algorithm defines how to handle SVCB
-responses to improve connection establishment.
+responses to improve connection establishment. This document also
+updates the algorithm for QUIC, TLS, simplified NAT64 handling,
+multiple networks and Provisioning Domains, and refined connection
+attempt timing; see {{changes-from-hev2}} for a summary of changes
+from {{HEV2}}.
 
 #  Conventions and Definitions
 
@@ -193,7 +197,7 @@ is beneficial to clients implementing Happy Eyeballs, as it ensures that
 dual-stack networks are handled well during DNS resolution, which is a
 prerequisite for the rest of the Happy Eyeballs algorithm to work well.
 
-## Handling DNS Answers Asynchronously
+## Handling DNS Answers Asynchronously {#async-resolution}
 
 Once the client receives sufficient answers to its DNS queries, it can
 move onto the phases of sorting endpoints ({{sorting}})
@@ -1167,7 +1171,7 @@ or disconnected (adding or removing a split-horizon configuration), the client
 ought to consider that to be a PvD change and flush or re-fetch cached state
 such as DNS answers.
 
-# Summary of Configurable Values
+# Summary of Configurable Values {#configurable-values}
 
 The values that may be configured as defaults on a client for use in
 Happy Eyeballs are as follows:
@@ -1255,7 +1259,7 @@ Happy Eyeballs may impair the operator's ability to notice the issue.
 It is recommended that network operators deploy external means of
 monitoring to ensure functionality of all address families.
 
-# Security Considerations
+# Security Considerations {#security}
 
 Note that applications should not rely upon a stable
 hostname-to-address mapping to ensure any security properties, since
@@ -1309,6 +1313,98 @@ This document does not require any IANA actions.
 
 
 --- back
+
+# Summary of Changes from RFC 8305 {#changes-from-hev2}
+
+This document updates the Happy Eyeballs algorithm from {{HEV2}} to
+support modern DNS service bindings, transport and security protocols,
+and multi-network environments, as well as to simplify NAT64 handling
+and refine connection attempt timing. Across the document, terminology
+is generalized from IP "addresses" to "endpoints" to incorporate
+transport protocols and service parameters, and the default preference
+policy assumes QUIC {{QUIC}} is preferred over TCP in addition to IPv6
+over IPv4.
+
+## Hostname Resolution
+
+- SVCB and HTTPS queries ({{queries}}, {{async-resolution}}): Clients
+  can now query for SVCB or HTTPS records {{SVCB}} alongside AAAA and A
+  records (ordered SVCB/HTTPS, AAAA, then A), resolve AliasMode chains,
+  and use `ipv6hint` and `ipv4hint` as provisional addresses. Sending
+  AAAA and A queries is also tied to Provisioning Domain (PvD)
+  connectivity, including sending A queries upfront on NAT64 networks.
+- Stub-resolver selection removed ({{queries}}): The normative guidance
+  in Section 3.1 of {{HEV2}} on sorting DNS server addresses and
+  avoiding server-count limits has been removed, leaving resolver and
+  encrypted DNS transport selection to the stub resolver ({{Section 4.3
+  of RFC10001}}).
+
+## Grouping and Sorting Endpoints
+
+- Three-level grouping and sorting ({{sorting}}): Rather than sorting a
+  single flat list of addresses, clients now group endpoints by
+  application protocol (`alpn`) and security requirements such as `ech`
+  {{SVCB-ECH}} ({{application-group}}), group and sort by SVCB/HTTPS
+  service priority ({{service-group}}), and then apply Destination
+  Address Selection and address-family interleaving within each group
+  ({{endpoint-sorting}}).
+- Historical data scoping and convergence ({{endpoint-sorting}}):
+  Historical RTT and previously-used address data are now partitioned
+  by PvDs and privacy boundaries rather than raw network interfaces,
+  and clients using historical data are required to eventually
+  converge.
+
+## Connection Attempts and DNS Updates
+
+- QUIC and TLS handshakes ({{connections}}, {{success}}): Connection
+  racing is extended beyond TCP to QUIC (including {{RFC9002}}
+  retransmission timing) and TLS over TCP. For TLS over TCP, clients
+  generally wait for the TLS handshake to complete before cancelling
+  other attempts and extend the timer after TCP completes.
+- Protected DNS and ECH ({{pending}}): When DNS is cryptographically
+  protected, clients abandon attempts on SVCB failure and wait past the
+  Resolution Delay before starting a TLS handshake when needed for
+  features like ECH. QUIC pends all packets in this case, whereas TLS
+  over TCP can optionally start a speculative TCP handshake with an
+  IP-exposure privacy trade-off.
+- Connection Attempt Delay changes ({{connections}}): An optional
+  Connection Attempt Delay Multiplier allows exponential backoff (and
+  shorter base delays down to the 10-millisecond floor). In addition,
+  when the most recent attempt fails with an explicit error, clients
+  can advance immediately to the next attempt without waiting for the
+  timer or the 10-millisecond floor.
+- DNS answer changes ({{changes}}): Newly added endpoints are sorted
+  against the complete list (including already-attempted endpoints) to
+  preserve address-family interleaving, and the Next Connection Attempt
+  Timer can be shortened if earlier attempts have not made progress
+  after an update.
+
+## NAT64 and Multiple Networks
+
+- Simplified NAT64 handling ({{nat64}}): Clients can discover PREF64
+  from Router Advertisements {{PREF64}} before falling back to
+  `ipv4only.arpa` {{RFC7050}}, send A queries upfront whenever PREF64
+  is detected (eliminating {{HEV2}}'s 2-second Last Resort Local
+  Synthesis Delay), de-synthesize synthesized IPv6 addresses into IPv4
+  for sorting and route lookups, and perform local synthesis via PREF64
+  when no IPv4 route applies.
+- Multiple networks, PvDs, and VPNs ({{multi-networks}}): A new section
+  generalizes interface isolation to PvDs {{PvD}}, partitioning DNS
+  answers, NAT64 prefixes, and historical data across PvDs, allowing
+  cached state to be reused on reliable reconnection, and providing
+  guidance for VPNs with split-horizon DNS {{RFC9704}}.
+
+## Configurable Values and Security Considerations
+
+- Configurable values ({{configurable-values}}): The recommended
+  Resolution Delay is lowered from 50 milliseconds to 25 milliseconds,
+  Connection Attempt Delay Multiplier is added, and both Last Resort
+  Local Synthesis Delay and the recommendation to increase delays over
+  time are removed.
+- Security considerations ({{security}}): New considerations cover
+  HTTPS and ECH downgrade attacks under cryptographically protected
+  DNS, as well as the IP-exposure privacy trade-off of speculative TCP
+  handshakes.
 
 # Acknowledgments
 {:numbered="false"}
