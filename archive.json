@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-08T10:22:30.208432+00:00",
+  "timestamp": "2026-12-10T13:46:30.372133+00:00",
   "repo": "ietf-wg-happy/draft-happy-eyeballs-v3",
   "labels": [
     {
@@ -2286,7 +2286,7 @@
       "labels": [],
       "body": "See https://mailarchive.ietf.org/arch/msg/happy/CXgThov4TydcM10l9tKgfBhwR-A/\n\nWe should add a section that explains what changed from HEv2.",
       "createdAt": "2026-12-07T09:21:38Z",
-      "updatedAt": "2026-12-07T09:21:38Z",
+      "updatedAt": "2026-12-09T05:48:06Z",
       "closedAt": null,
       "comments": []
     }
@@ -11405,6 +11405,46 @@
               "updatedAt": "2026-11-20T03:08:27Z"
             }
           ]
+        }
+      ]
+    },
+    {
+      "number": 154,
+      "id": "PR_kwDOKH7CuM8AAAABVWKRsQ",
+      "title": "Add Appendix A summarizing changes from RFC 8305 (HEv2)",
+      "url": "https://github.com/ietf-wg-happy/draft-happy-eyeballs-v3/pull/154",
+      "state": "OPEN",
+      "author": "nidhijaju",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Addresses WGLC feedback by adding an informative Appendix A (\"Summary of Changes from RFC 8305\") for implementers, organized by topic with cross-references to the relevant sections, and linking to it from the Introduction.\n\nCloses #153",
+      "createdAt": "2026-12-09T05:48:05Z",
+      "updatedAt": "2026-12-10T11:44:17Z",
+      "baseRepository": "ietf-wg-happy/draft-happy-eyeballs-v3",
+      "baseRefName": "main",
+      "baseRefOid": "86fdee0ba1bcc9a6943cf31068f29b23144bb8e2",
+      "headRepository": "nidhijaju/draft-happy-eyeballs-v3",
+      "headRefName": "changes-from-hev2",
+      "headRefOid": "551ac1ebafbcc3f09d75658a62bb633749051519",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOKH7CuM8AAAABdkN_Gg",
+          "commit": {
+            "abbreviatedOid": "551ac1e"
+          },
+          "author": "tfpauly",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Thank you!",
+          "createdAt": "2026-12-10T11:44:17Z",
+          "updatedAt": "2026-12-10T11:44:17Z",
+          "comments": []
         }
       ]
     }
