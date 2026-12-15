@@ -139,6 +139,143 @@ making it quicker compared to TCP {{?QUIC=RFC9000}}.
 If the host is configured to have different preferences, the
 recommendations in this document can be easily adapted.
 
+## Conceptual Model {#architecture}
+
+The conceptual model in {{fig-architecture}} illustrates how an
+implementation can organize the phases above and what information flows
+between them within a single Provisioning Domain (PvD), as described in
+{{multi-networks}}. This breakdown is informative. Implementations do
+not need to structure their internal components along these exact
+boundaries.
+
+~~~ aasvg
++---------------------+                    +---------------------+
+| Configuration Store |                    |  System Inspector   |
++---------------------+                    +---------------------+
+  |  parameters and                          |  PvD connectivity,
+  |  preferences                             |  routes, PREF64,
+  v  read as needed                          v  and PvD changes
+.----------------------------------------------------------------.
+| +------------+  DNS queries, cancel     +--------------------+ |
+| | DNS Client | <----------------------- | Endpoint Collector | |
+| |            | -----------------------> |                    | |
+| +------------+  stream of DNS results   +--------------------+ |
+|                                                   |            |
+|                                  endpoint set and |            |
+|                                  SVCB status      |            |
+|                                                   v            |
+| +---------------+  RTTs and used addrs  +--------------------+ |
+| | History Store | --------------------> |  Endpoint Sorter   | |
+| |               |                       +--------------------+ |
+| |               |                                 |            |
+| |               |                                 | ordered    |
+| |               |                                 | endpoints  |
+| |               |                                 v            |
+| |               |     RTT estimates     +--------------------+ |
+| |               | --------------------> |   Racing Engine    | |
+| |               | <-------------------- |                    | |
+| +---------------+     attempt outcomes  +--------------------+ |
+|                                            |              ^    |
+|                                   start,   |              |    |
+|                                   proceed, |   progress,  |    |
+|                                   cancel   v   result     |    |
+|                                         +--------------------+ |
+|                                         |  Transport Module  | |
+|                                         +--------------------+ |
+'----------------------------------------------------------------'
+~~~
+{: #fig-architecture title="Conceptual Architecture and Data Flow"}
+
+An application initiates this flow by providing a target hostname or IP
+address literal, along with any protocol or security requirements, and
+receives an established connection handle or an error. Here, the DNS
+Client supplies an asynchronous stream of DNS results separately from
+the Transport Module, and the History Store informs endpoint ordering
+and attempt timing rather than the set of candidate endpoints. Once a
+connection succeeds, outstanding DNS queries can be cancelled.
+
+### Components
+
+- Configuration Store ({{configurable-values}}, {{application-group}}):
+  Holds configurable timer defaults and limits, address-family and
+  protocol preferences, and supported application or security features
+  such as ECH.
+- System Inspector ({{queries}}, {{nat64}}, {{multi-networks}}):
+  Observes per-PvD host and network state, including address-family
+  connectivity, default routes, routing tables, Router Advertisement
+  PREF64 prefixes, and PvD change or reconnection events.
+- DNS Client ({{queries}}, {{nat64}}): Issues DNS queries for the
+  active PvD, including `ipv4only.arpa` when discovering PREF64,
+  delivers responses asynchronously as they arrive, and reports updates
+  or expirations.
+- Endpoint Collector ({{async-resolution}}, {{new-answers}},
+  {{changes}}, {{nat64}}): Initiates initial and follow-up DNS queries
+  for AliasMode chains and ServiceMode target names, tracks the
+  Resolution Delay, de-synthesizes NAT64/DNS64 addresses into IPv4,
+  incorporates provisional IP hints, and emits the current set of
+  candidate endpoints along with SVCB/HTTPS readiness or failure status.
+- Endpoint Sorter ({{sorting}}, {{changes}}): Groups and orders the
+  candidate endpoints by application protocol and security
+  requirements, SVCB/HTTPS service priority, Destination Address
+  Selection incorporating historical data, and address-family
+  interleaving.
+- Racing Engine ({{connections}}, {{changes}}): Runs the staggered
+  connection attempt schedule using the ordered endpoints, SVCB/HTTPS
+  status, timers, and historical RTT estimates, and coordinates holding
+  or abandoning attempts under protected DNS ({{pending}}). It reacts
+  to attempt progress, explicit failures, and DNS updates, and selects
+  the winning connection while cancelling remaining attempts as
+  appropriate.
+- Transport Module ({{connections}}, {{success}}, {{synthesizing}}):
+  Executes individual transport and cryptographic handshakes for TCP,
+  TLS over TCP, or QUIC, including Source Address Selection and local
+  NAT64 IPv6 synthesis when no IPv4 route applies, and reports progress
+  and outcomes back to the Racing Engine.
+- History Store ({{endpoint-sorting}}, {{connections}},
+  {{multi-networks}}): Maintains per-PvD, privacy-partitioned
+  historical RTT estimates and previously used addresses for use by the
+  Endpoint Sorter and Racing Engine, updating them from attempt
+  outcomes and partitioning or flushing them on PvD changes.
+
+### Exchanged Data
+
+- Configuration: Tunable values such as the Resolution Delay, Preferred
+  Address Family Count, and Connection Attempt Delay parameters
+  ({{configurable-values}}), along with the preferred address family
+  and protocol, any Alt-Svc constraints, and client policy for
+  application protocols and security features such as ECH.
+- System Summary: Per-PvD state describing whether IPv4 and IPv6
+  connectivity exist ({{queries}}), which address families have a
+  default route, routing state for Destination and Source Address
+  Selection, any discovered PREF64 prefix, and PvD change or
+  reconnection notifications, including whether a previously seen PvD
+  can be reliably re-identified.
+- DNS Query: A hostname or target name and a DNS record type such as
+  SVCB, HTTPS, AAAA, or A, or a query for `ipv4only.arpa` when
+  discovering PREF64.
+- DNS Result: The corresponding query and record type, positive records
+  or a negative or error status, TTL expiration or dynamic add/remove
+  updates, and whether the response was cryptographically protected via
+  DNSSEC or encrypted DNS. Positive records include A and AAAA
+  addresses as well as SVCB/HTTPS AliasMode or ServiceMode fields such
+  as priority, TargetName, `alpn`, `no-default-alpn`, `ech`,
+  `ipv4hint`, and `ipv6hint`.
+- Endpoint and Ordered Endpoint List: A candidate destination with an
+  IP address, de-synthesized to IPv4 when learned from NAT64/DNS64,
+  associated protocol and SVCB/HTTPS parameters, and whether it is a
+  provisional hint. The Endpoint Sorter arranges these into a grouped,
+  ordered sequence passed to the Racing Engine together with whether
+  SVCB/HTTPS resolution is pending, complete, or failed.
+- Attempt Command and Connection Handle: Instructions from the Racing
+  Engine to start an attempt, proceed with a TLS handshake after a
+  speculative TCP handshake, or cancel an attempt. The Transport Module
+  returns corresponding progress, explicit error, or completion events,
+  and the resulting established connection handle is returned to the
+  application.
+- Historical Data: Expected RTT estimates for hosts or prefixes and
+  records of previously used addresses, partitioned by PvD and privacy
+  boundary.
+
 # Hostname Resolution {#resolution}
 
 When a client is trying to establish a connection to a named host,
