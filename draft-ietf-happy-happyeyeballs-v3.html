@@ -33,17 +33,17 @@ in RFC 8305.
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.10.1
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.14.7
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.4
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-ietf-happy-happyeyeballs-v3.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1059,11 +1059,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">Happy Eyeballs v3</td>
-<td class="right">November 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Pauly, et al.</td>
-<td class="center">Expires 24 May 2027</td>
+<td class="center">Expires 18 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1076,12 +1076,12 @@ svg {
 <dd class="internet-draft">draft-ietf-happy-happyeyeballs-v3-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-20" class="published">20 November 2026</time>
+<time datetime="2026-12-15" class="published">15 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-24">24 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-18">18 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1152,7 +1152,7 @@ in RFC 8305.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 24 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 18 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1303,10 +1303,30 @@ in RFC 8305.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
-            <p id="section-toc.1-1.15.1"><a href="#appendix-A" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+            <p id="section-toc.1-1.15.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-summary-of-changes-from-rfc" class="internal xref">Summary of Changes from RFC 8305</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.1">
+                <p id="section-toc.1-1.15.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-hostname-resolution-2" class="internal xref">Hostname Resolution</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.2">
+                <p id="section-toc.1-1.15.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-grouping-and-sorting-endpoin" class="internal xref">Grouping and Sorting Endpoints</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.3">
+                <p id="section-toc.1-1.15.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-connection-attempts-and-dns" class="internal xref">Connection Attempts and DNS Updates</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.4">
+                <p id="section-toc.1-1.15.2.4.1"><a href="#appendix-A.4" class="auto internal xref">A.4</a>.  <a href="#name-nat64-and-multiple-networks" class="internal xref">NAT64 and Multiple Networks</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.5">
+                <p id="section-toc.1-1.15.2.5.1"><a href="#appendix-A.5" class="auto internal xref">A.5</a>.  <a href="#name-configurable-values-and-sec" class="internal xref">Configurable Values and Security Considerations</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16">
-            <p id="section-toc.1-1.16.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+            <p id="section-toc.1-1.16.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.17">
+            <p id="section-toc.1-1.17.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
 </li>
         </ul>
 </nav>
@@ -1336,7 +1356,7 @@ TLS Encrypted Client Hello <span>[<a href="#ECH" class="cite xref">ECH</a>]</spa
 how to initiate DNS queries when starting a connection, how to
 sort the list of destination addresses received from DNS answers,
 and how to race the connection attempts.<a href="#section-1-3" class="pilcrow">¶</a></p>
-<p id="section-1-4">The major difference between the algorithm defined in this document
+<p id="section-1-4">A major difference between the algorithm defined in this document
 and <span>[<a href="#HEV2" class="cite xref">HEV2</a>]</span> is the addition of support for SVCB / HTTPS resource
 records <span>[<a href="#SVCB" class="cite xref">SVCB</a>]</span>. SVCB records provide alternative
 endpoints and information about application protocol support, Encrypted
@@ -1348,7 +1368,11 @@ instead of waiting for subsequent attempts to use information from
 other discovery mechanisms such as HTTP Alternative Services
 <span>[<a href="#AltSvc" class="cite xref">AltSvc</a>]</span>. These records can be queried along with A and
 AAAA records, and the updated algorithm defines how to handle SVCB
-responses to improve connection establishment.<a href="#section-1-4" class="pilcrow">¶</a></p>
+responses to improve connection establishment. This document also
+updates the algorithm for QUIC, TLS, simplified NAT64 handling,
+multiple networks and Provisioning Domains, and refined connection
+attempt timing; see <a href="#changes-from-hev2" class="auto internal xref">Appendix A</a> for a summary of changes
+from <span>[<a href="#HEV2" class="cite xref">HEV2</a>]</span>.<a href="#section-1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="conventions-and-definitions">
@@ -1462,7 +1486,7 @@ dual-stack networks are handled well during DNS resolution, which is a
 prerequisite for the rest of the Happy Eyeballs algorithm to work well.<a href="#section-4.1-7" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="handling-dns-answers-asynchronously">
+<div id="async-resolution">
 <section id="section-4.2">
         <h3 id="name-handling-dns-answers-asynch">
 <a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-handling-dns-answers-asynch" class="section-name selfRef">Handling DNS Answers Asynchronously</a>
@@ -2583,7 +2607,7 @@ query to discover the prefix <span>[<a href="#RFC7050" class="cite xref">RFC7050
 in which the DNS resolver synthesizes A answers into AAAA answers.
 However, with the prefix available from router advertisements <span>[<a href="#PREF64" class="cite xref">PREF64</a>]</span>,
 networks might choose to not deploy DNS64, as the latter has a number
-of disadvantages (see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-6mops-12#section-4.3.4" class="relref">Section 4.3.4</a> of [<a href="#V6-MOSTLY" class="cite xref">V6-MOSTLY</a>]</span>).<a href="#section-8.1-4" class="pilcrow">¶</a></p>
+of disadvantages (see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-6mops-14#section-4.3.4" class="relref">Section 4.3.4</a> of [<a href="#V6-MOSTLY" class="cite xref">V6-MOSTLY</a>]</span>).<a href="#section-8.1-4" class="pilcrow">¶</a></p>
 <p id="section-8.1-5">To ensure compatibility with any NAT64 network, whenever the client
 detects a NAT64 prefix, from either of the options reference above,
 clients <span class="bcp14">MUST</span> send A queries in addition to AAAA queries (as
@@ -2687,7 +2711,7 @@ ought to consider that to be a PvD change and flush or re-fetch cached state
 such as DNS answers.<a href="#section-9-6" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="summary-of-configurable-values">
+<div id="configurable-values">
 <section id="section-10">
       <h2 id="name-summary-of-configurable-val">
 <a href="#section-10" class="section-number selfRef">10. </a><a href="#name-summary-of-configurable-val" class="section-name selfRef">Summary of Configurable Values</a>
@@ -2799,7 +2823,7 @@ monitoring to ensure functionality of all address families.<a href="#section-11.
 </div>
 </section>
 </div>
-<div id="security-considerations">
+<div id="security">
 <section id="section-12">
       <h2 id="name-security-considerations">
 <a href="#section-12" class="section-number selfRef">12. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
@@ -3040,19 +3064,168 @@ SVCB or HTTPS responses before starting the TCP handshake.<a href="#section-12-5
 <dd class="break"></dd>
 <dt id="V6-MOSTLY">[V6-MOSTLY]</dt>
       <dd>
-<span class="refAuthor">Buraglio, N.</span>, <span class="refAuthor">Caletka, O.</span>, and <span class="refAuthor">J. Linkova</span>, <span class="refTitle">"IPv6-mostly Networks: Deployment and Operations Considerations"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-v6ops-6mops-12</span>, <time datetime="2026-10-29" class="refDate">29 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-6mops-12">https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-6mops-12</a>&gt;</span>. </dd>
+<span class="refAuthor">Buraglio, N.</span>, <span class="refAuthor">Caletka, O.</span>, and <span class="refAuthor">J. Linkova</span>, <span class="refTitle">"IPv6-mostly Networks: Deployment and Operations Considerations"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-v6ops-6mops-14</span>, <time datetime="2026-12-07" class="refDate">7 December 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-6mops-14">https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-6mops-14</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
 </div>
 </section>
 </div>
-<div id="acknowledgments">
+<div id="changes-from-hev2">
 <section id="appendix-A">
+      <h2 id="name-summary-of-changes-from-rfc">
+<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-summary-of-changes-from-rfc" class="section-name selfRef">Summary of Changes from RFC 8305</a>
+      </h2>
+<p id="appendix-A-1">This document updates the Happy Eyeballs algorithm from <span>[<a href="#HEV2" class="cite xref">HEV2</a>]</span> to
+support modern DNS service bindings, transport and security protocols,
+and multi-network environments, as well as to simplify NAT64 handling
+and refine connection attempt timing. Across the document, terminology
+is generalized from IP "addresses" to "endpoints" to incorporate
+transport protocols and service parameters, and the default preference
+policy assumes QUIC <span>[<a href="#QUIC" class="cite xref">QUIC</a>]</span> is preferred over TCP in addition to IPv6
+over IPv4.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<div id="hostname-resolution">
+<section id="appendix-A.1">
+        <h3 id="name-hostname-resolution-2">
+<a href="#appendix-A.1" class="section-number selfRef">A.1. </a><a href="#name-hostname-resolution-2" class="section-name selfRef">Hostname Resolution</a>
+        </h3>
+<ul class="normal">
+<li class="normal" id="appendix-A.1-1.1">
+            <p id="appendix-A.1-1.1.1">SVCB and HTTPS queries (<a href="#queries" class="auto internal xref">Section 4.1</a>, <a href="#async-resolution" class="auto internal xref">Section 4.2</a>): Clients
+can now query for SVCB or HTTPS records <span>[<a href="#SVCB" class="cite xref">SVCB</a>]</span> alongside AAAA and A
+records (ordered SVCB/HTTPS, AAAA, then A), resolve AliasMode chains,
+and use <code>ipv6hint</code> and <code>ipv4hint</code> as provisional addresses. Sending
+AAAA and A queries is also tied to Provisioning Domain (PvD)
+connectivity, including sending A queries upfront on NAT64 networks.<a href="#appendix-A.1-1.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-A.1-1.2">
+            <p id="appendix-A.1-1.2.1">Stub-resolver selection removed (<a href="#queries" class="auto internal xref">Section 4.1</a>): The normative guidance
+in Section 3.1 of <span>[<a href="#HEV2" class="cite xref">HEV2</a>]</span> on sorting DNS server addresses and
+avoiding server-count limits has been removed, leaving resolver and
+encrypted DNS transport selection to the stub resolver (<span><a href="https://rfc-editor.org/rfc/rfc10001#section-4.3" class="relref">Section 4.3</a> of [<a href="#RFC10001" class="cite xref">RFC10001</a>]</span>).<a href="#appendix-A.1-1.2.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+<div id="grouping-and-sorting-endpoints">
+<section id="appendix-A.2">
+        <h3 id="name-grouping-and-sorting-endpoin">
+<a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-grouping-and-sorting-endpoin" class="section-name selfRef">Grouping and Sorting Endpoints</a>
+        </h3>
+<ul class="normal">
+<li class="normal" id="appendix-A.2-1.1">
+            <p id="appendix-A.2-1.1.1">Three-level grouping and sorting (<a href="#sorting" class="auto internal xref">Section 5</a>): Rather than sorting a
+single flat list of addresses, clients now group endpoints by
+application protocol (<code>alpn</code>) and security requirements such as <code>ech</code>
+              <span>[<a href="#SVCB-ECH" class="cite xref">SVCB-ECH</a>]</span> (<a href="#application-group" class="auto internal xref">Section 5.1</a>), group and sort by SVCB/HTTPS
+service priority (<a href="#service-group" class="auto internal xref">Section 5.2</a>), and then apply Destination
+Address Selection and address-family interleaving within each group
+(<a href="#endpoint-sorting" class="auto internal xref">Section 5.3</a>).<a href="#appendix-A.2-1.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-A.2-1.2">
+            <p id="appendix-A.2-1.2.1">Historical data scoping and convergence (<a href="#endpoint-sorting" class="auto internal xref">Section 5.3</a>):
+Historical RTT and previously-used address data are now partitioned
+by PvDs and privacy boundaries rather than raw network interfaces,
+and clients using historical data are required to eventually
+converge.<a href="#appendix-A.2-1.2.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+<div id="connection-attempts-and-dns-updates">
+<section id="appendix-A.3">
+        <h3 id="name-connection-attempts-and-dns">
+<a href="#appendix-A.3" class="section-number selfRef">A.3. </a><a href="#name-connection-attempts-and-dns" class="section-name selfRef">Connection Attempts and DNS Updates</a>
+        </h3>
+<ul class="normal">
+<li class="normal" id="appendix-A.3-1.1">
+            <p id="appendix-A.3-1.1.1">QUIC and TLS handshakes (<a href="#connections" class="auto internal xref">Section 6</a>, <a href="#success" class="auto internal xref">Section 6.1</a>): Connection
+racing is extended beyond TCP to QUIC (including <span>[<a href="#RFC9002" class="cite xref">RFC9002</a>]</span>
+retransmission timing) and TLS over TCP. For TLS over TCP, clients
+generally wait for the TLS handshake to complete before cancelling
+other attempts and extend the timer after TCP completes.<a href="#appendix-A.3-1.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-A.3-1.2">
+            <p id="appendix-A.3-1.2.1">Protected DNS and ECH (<a href="#pending" class="auto internal xref">Section 6.3</a>): When DNS is cryptographically
+protected, clients abandon attempts on SVCB failure and wait past the
+Resolution Delay before starting a TLS handshake when needed for
+features like ECH. QUIC pends all packets in this case, whereas TLS
+over TCP can optionally start a speculative TCP handshake with an
+IP-exposure privacy trade-off.<a href="#appendix-A.3-1.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-A.3-1.3">
+            <p id="appendix-A.3-1.3.1">Connection Attempt Delay changes (<a href="#connections" class="auto internal xref">Section 6</a>): An optional
+Connection Attempt Delay Multiplier allows exponential backoff (and
+shorter base delays down to the 10-millisecond floor). In addition,
+when the most recent attempt fails with an explicit error, clients
+can advance immediately to the next attempt without waiting for the
+timer or the 10-millisecond floor.<a href="#appendix-A.3-1.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-A.3-1.4">
+            <p id="appendix-A.3-1.4.1">DNS answer changes (<a href="#changes" class="auto internal xref">Section 7</a>): Newly added endpoints are sorted
+against the complete list (including already-attempted endpoints) to
+preserve address-family interleaving, and the Next Connection Attempt
+Timer can be shortened if earlier attempts have not made progress
+after an update.<a href="#appendix-A.3-1.4.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+<div id="nat64-and-multiple-networks">
+<section id="appendix-A.4">
+        <h3 id="name-nat64-and-multiple-networks">
+<a href="#appendix-A.4" class="section-number selfRef">A.4. </a><a href="#name-nat64-and-multiple-networks" class="section-name selfRef">NAT64 and Multiple Networks</a>
+        </h3>
+<ul class="normal">
+<li class="normal" id="appendix-A.4-1.1">
+            <p id="appendix-A.4-1.1.1">Simplified NAT64 handling (<a href="#nat64" class="auto internal xref">Section 8</a>): Clients can discover PREF64
+from Router Advertisements <span>[<a href="#PREF64" class="cite xref">PREF64</a>]</span> before falling back to
+<code>ipv4only.arpa</code> <span>[<a href="#RFC7050" class="cite xref">RFC7050</a>]</span>, send A queries upfront whenever PREF64
+is detected (eliminating <span>[<a href="#HEV2" class="cite xref">HEV2</a>]</span>'s 2-second Last Resort Local
+Synthesis Delay), de-synthesize synthesized IPv6 addresses into IPv4
+for sorting and route lookups, and perform local synthesis via PREF64
+when no IPv4 route applies.<a href="#appendix-A.4-1.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-A.4-1.2">
+            <p id="appendix-A.4-1.2.1">Multiple networks, PvDs, and VPNs (<a href="#multi-networks" class="auto internal xref">Section 9</a>): A new section
+generalizes interface isolation to PvDs <span>[<a href="#PvD" class="cite xref">PvD</a>]</span>, partitioning DNS
+answers, NAT64 prefixes, and historical data across PvDs, allowing
+cached state to be reused on reliable reconnection, and providing
+guidance for VPNs with split-horizon DNS <span>[<a href="#RFC9704" class="cite xref">RFC9704</a>]</span>.<a href="#appendix-A.4-1.2.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+<div id="configurable-values-and-security-considerations">
+<section id="appendix-A.5">
+        <h3 id="name-configurable-values-and-sec">
+<a href="#appendix-A.5" class="section-number selfRef">A.5. </a><a href="#name-configurable-values-and-sec" class="section-name selfRef">Configurable Values and Security Considerations</a>
+        </h3>
+<ul class="normal">
+<li class="normal" id="appendix-A.5-1.1">
+            <p id="appendix-A.5-1.1.1">Configurable values (<a href="#configurable-values" class="auto internal xref">Section 10</a>): The recommended
+Resolution Delay is lowered from 50 milliseconds to 25 milliseconds,
+Connection Attempt Delay Multiplier is added, and both Last Resort
+Local Synthesis Delay and the recommendation to increase delays over
+time are removed.<a href="#appendix-A.5-1.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-A.5-1.2">
+            <p id="appendix-A.5-1.2.1">Security considerations (<a href="#security" class="auto internal xref">Section 12</a>): New considerations cover
+HTTPS and ECH downgrade attacks under cryptographically protected
+DNS, as well as the IP-exposure privacy trade-off of speculative TCP
+handshakes.<a href="#appendix-A.5-1.2.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+</section>
+</div>
+<div id="acknowledgments">
+<section id="appendix-B">
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="appendix-A-1">The authors thank Dan Wing, Andrew Yourtchenko, and everyone else who
+<p id="appendix-B-1">The authors thank Dan Wing, Andrew Yourtchenko, and everyone else who
 worked on the original Happy Eyeballs design <span>[<a href="#RFC6555" class="cite xref">RFC6555</a>]</span>, Josh
 Graessley, Stuart Cheshire, and the rest of team at Apple that helped
 implement and instrument this algorithm, and Jason Fesler and Paul
@@ -3062,11 +3235,11 @@ Gashinsky, Geoff Huston, Jen Linkova, Paul Hoffman, Philip Homburg,
 Warren Kumari, Erik Nygren, Jordi Palet Martinez, Rui Paulo, Stephen
 Strowes, Jinmei Tatuya, Dave Thaler, Joe Touch, James Woodyatt,
 Ondřej Caletka, Philipp Tiesel, and Max Inden for their input and
-contributions.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+contributions.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="authors-addresses">
-<section id="appendix-B">
+<section id="appendix-C">
       <h2 id="name-authors-addresses">
 <a href="#name-authors-addresses" class="section-name selfRef">Authors' Addresses</a>
       </h2>
