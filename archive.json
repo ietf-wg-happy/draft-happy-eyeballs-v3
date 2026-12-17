@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-15T18:58:58.412654+00:00",
+  "timestamp": "2026-12-17T05:11:10.655164+00:00",
   "repo": "ietf-wg-happy/draft-happy-eyeballs-v3",
   "labels": [
     {
@@ -11478,7 +11478,7 @@
       "labels": [],
       "body": "Addresses #155 by adding an informative Section 3.1 (\"Conceptual Model\") inside Overview without renumbering Sections 4-13:\n\n- Adds a data-flow diagram (Figure 1) illustrating how components connect within a single PvD.\n- Names the conceptual components using the document's existing endpoint terminology, linked to their corresponding sections.\n- Summarizes the key data exchanged between components, including DNS results and per-PvD system state.\n\nSections 4-7 are kept in their current order, as each builds on the previous one: Section 4 resolves endpoints, Section 5 sorts those endpoints, Section 6 races the sorted endpoints, and Section 7 updates that sorted list (Section 5) and in-flight attempts or timers (Section 6) when DNS answers change.\n\nCloses #155.",
       "createdAt": "2026-12-15T05:01:14Z",
-      "updatedAt": "2026-12-15T16:15:31Z",
+      "updatedAt": "2026-12-15T20:27:27Z",
       "baseRepository": "ietf-wg-happy/draft-happy-eyeballs-v3",
       "baseRefName": "main",
       "baseRefOid": "639a4c5511c928b1938bd9f2a320ddd3a776ef5f",
@@ -11510,6 +11510,19 @@
               "updatedAt": "2026-12-15T16:15:30Z"
             }
           ]
+        },
+        {
+          "id": "PRR_kwDOKH7CuM8AAAABew8odw",
+          "commit": {
+            "abbreviatedOid": "6124e8b"
+          },
+          "author": "DavidSchinazi",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "I think this is a good addition, but I think it's too verbose to be added to the intro. Would it make more sense to have this as an appendix?",
+          "createdAt": "2026-12-15T20:27:27Z",
+          "updatedAt": "2026-12-15T20:27:27Z",
+          "comments": []
         }
       ]
     }
